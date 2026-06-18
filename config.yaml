@@ -1,0 +1,57 @@
+# Generic target client configuration.
+# Copy this file or pass --config <client>.yaml for a specific vendor
+# client. Do not commit profiles, IPC logs, or generated subscription exports.
+
+client_install_dir: "C:/Path/To/Client"
+client_exe_name: "Client.exe"
+client_core_exe_name: "ClientCore.exe"
+
+# Optional process names to stop during capture. Leave empty to derive from the
+# executable names above.
+client_process_name: ""
+client_core_process_name: ""
+
+# Generated portable Clash/Mihomo profile. Relative paths are resolved from this
+# toolkit directory.
+profile_path: "extracted_profile.yaml"
+
+# Temporary IPC logs are produced by the proxy core. Relative paths are resolved
+# from this toolkit directory and capture_profile.py cleans these logs on exit.
+ipc_log_dir: "ipc_logs"
+
+# Capture behavior.
+capture_wait_seconds: 30
+capture_hide_client_ui: true
+gcc_path: ""
+
+# Export behavior.
+export_keep_controller: false
+
+# FlClash storage and import behavior.
+flclash_data_dir: "%APPDATA%/com.follow/clash"
+flclash_label: "Extracted Profile"
+flclash_create_missing: true
+flclash_set_current: false
+flclash_disable_system_proxy: false
+flclash_runtime_config: true
+flclash_cleanup_backups: true
+
+# Clash Verge Rev storage and import behavior.
+clash_verge_data_dir: "%APPDATA%/io.github.clash-verge-rev.clash-verge-rev"
+clash_verge_uid: "ExtractedProfile"
+clash_verge_name: "Extracted Profile"
+clash_verge_set_current: false
+clash_verge_disable_system_proxy: false
+clash_verge_runtime_config: true
+clash_verge_cleanup_backups: true
+
+# Shadowrocket export. The plain output is one proxy URI per line. The base64
+# output is useful for clients/subscription importers that expect a base64
+# encoded subscription body.
+shadowrocket_output_path: "shadowrocket_links.txt"
+shadowrocket_base64_output_path: "shadowrocket_subscription_base64.txt"
+shadowrocket_write_base64: true
+shadowrocket_serve: true
+shadowrocket_serve_host: "0.0.0.0"
+shadowrocket_serve_port: 0
+shadowrocket_serve_path: "/shadowrocket_subscription_base64.txt"

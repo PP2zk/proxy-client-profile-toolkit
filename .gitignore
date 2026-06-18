@@ -1,0 +1,17 @@
+# Local generated YAML files.
+*.yaml
+!/config.yaml
+
+# Generated subscriptions can contain proxy credentials.
+shadowrocket_links.txt
+shadowrocket_subscription_base64.txt
+
+# Captured IPC logs may contain decrypted runtime config data.
+ipc_logs/
+
+# Helper binaries are built locally from tools/core_ipc_proxy.c.
+tools/*.exe
+
+# Python cache files.
+__pycache__/
+*.py[cod]
